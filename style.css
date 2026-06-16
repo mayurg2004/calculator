@@ -22,13 +22,40 @@
 }
 
 body {
-    background: var(--bg-gradient);
+    background: linear-gradient(45deg, #0f2027, #203a43, #2c5364, #1f4037, #99f2c8);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
     min-height: 100vh;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
     color: var(--text-primary);
     overflow: hidden;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.app-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 30px;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.4);
+    background: linear-gradient(90deg, #00f2fe, #4facfe, #00f2fe);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    animation: shine 3s linear infinite;
+    text-shadow: 0 0 20px rgba(0, 242, 254, 0.3);
+}
+
+@keyframes shine {
+    to { background-position: 200% center; }
 }
 
 .calculator-container {
@@ -39,12 +66,28 @@ body {
     background: var(--calc-bg);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-    border: 1px solid var(--calc-border);
+    border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 30px;
     padding: 30px;
     width: 340px;
-    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4), 
+                0 0 30px rgba(79, 172, 254, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    position: relative;
+    overflow: hidden;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.calculator::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+    transform: rotate(30deg);
+    pointer-events: none;
 }
 
 .calculator:hover {
@@ -153,16 +196,23 @@ body {
 }
 
 .btn.equals {
-    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    background: linear-gradient(135deg, #ff0844 0%, #ffb199 100%);
     color: #fff;
     font-weight: 600;
-    box-shadow: 0 10px 20px rgba(79, 172, 254, 0.3);
+    box-shadow: 0 10px 20px rgba(255, 8, 68, 0.3);
     border: none;
+    animation: pulse 2s infinite;
 }
 
 .btn.equals:hover {
-    background: linear-gradient(135deg, #5cbbfd 0%, #15f3fe 100%);
-    box-shadow: 0 12px 25px rgba(79, 172, 254, 0.4);
+    background: linear-gradient(135deg, #ff1a51 0%, #ffc1ad 100%);
+    box-shadow: 0 12px 25px rgba(255, 8, 68, 0.5);
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(255, 8, 68, 0.4); }
+    70% { box-shadow: 0 0 0 15px rgba(255, 8, 68, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 8, 68, 0); }
 }
 
 /* Responsive adjustments */
